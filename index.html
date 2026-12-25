@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Твоя апрельская ложь под Новый год 💜❄️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0d061a;
+      --bg-2: #1c0c36;
+      --bg-3: #2c1252;
+      --card-bg: rgba(28, 14, 54, 0.72);
+      --card-border: rgba(196, 152, 255, 0.28);
+      --text-main: #f7f0ff;
+      --text-muted: #cdbce8;
+      --accent-1: #a855f7;
+      --accent-2: #ec4899;
+      --accent-3: #c084fc;
+      --accent-gold: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 18% 18%, #341362 0%, #190a31 48%, #0b0416 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    /* Ambient glow blobs */
+    .glow-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      width: 360px;
+      height: 360px;
+      background: #9333ea;
+      top: -100px;
+      left: -80px;
+    }
+
+    .glow-2 {
+      width: 400px;
+      height: 400px;
+      background: #db2777;
+      bottom: -120px;
+      right: -100px;
+    }
+
+    .glow-3 {
+      width: 260px;
+      height: 260px;
+      background: #6366f1;
+      top: 45%;
+      left: 55%;
+      opacity: 0.22;
+    }
+
+    /* Background falling snow & sakura */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle-fall {
+      position: absolute;
+      top: -36px;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(112vh) translateX(var(--drift, 40px)) rotate(var(--rot, 240deg));
+        opacity: 0;
+      }
+    }
+
+    /* Fireworks canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Floating Mini-Player */
+    .mini-player {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(24, 11, 46, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      border-radius: 999px;
+      padding: 8px 14px 8px 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(168, 85, 247, 0.28);
+      max-width: calc(100vw - 28px);
+    }
+
+    .mini-player.visible {
+      display: flex;
+    }
+
+    .mini-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+    }
+
+    .mini-track-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .mini-track-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f7f0ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    .mini-track-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Main card container */
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(168, 85, 247, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: screenIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge-emoji {
+      font-size: 44px;
+      line-height: 1;
+      filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.55));
+      animation: floatEmoji 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1, h2 {
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.32rem, 4.2vw, 1.78rem);
+      background: linear-gradient(90deg, #f5e9ff 0%, #e9d5ff 40%, #f9a8d4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: clamp(1.28rem, 4vw, 1.65rem);
+      color: #f8f0ff;
+    }
+
+    .subtitle {
+      font-size: clamp(0.96rem, 3.2vw, 1.08rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Audio Card */
+    .audio-box {
+      width: 100%;
+      background: rgba(15, 7, 32, 0.62);
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      border-radius: 22px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: inset 0 0 24px rgba(168, 85, 247, 0.12);
+    }
+
+    .audio-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .play-big-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      color: #fff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .play-big-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.6);
+    }
+
+    .play-big-btn:active {
+      transform: scale(0.96);
+    }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Equalizer bars */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 4px;
+      height: 6px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f472b6, #a855f7);
+      transition: height 0.2s ease;
+    }
+
+    .audio-box.playing .eq-bar {
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+
+    .audio-box.playing .eq-bar:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.58s; }
+    .audio-box.playing .eq-bar:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.82s; }
+    .audio-box.playing .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.66s; }
+
+    @keyframes eqBounce {
+      0% { height: 6px; }
+      100% { height: 24px; }
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-slider, .vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(196, 152, 255, 0.24);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .progress-slider {
+      flex: 1;
+    }
+
+    .progress-slider::-webkit-slider-thumb,
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f472b6;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+      cursor: pointer;
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .vol-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vol-slider {
+      width: 110px;
+    }
+
+    .audio-status {
+      font-size: 0.78rem;
+      color: #d8b4fe;
+    }
+
+    /* Facts list */
+    .facts-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(18, 8, 38, 0.62);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 0.93rem;
+      line-height: 1.48;
+      color: #f3e8ff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .screen.active .fact-item {
+      animation: factPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active .fact-item:nth-child(1) { animation-delay: 0.06s; }
+    .screen.active .fact-item:nth-child(2) { animation-delay: 0.14s; }
+    .screen.active .fact-item:nth-child(3) { animation-delay: 0.22s; }
+    .screen.active .fact-item:nth-child(4) { animation-delay: 0.30s; }
+    .screen.active .fact-item:nth-child(5) { animation-delay: 0.38s; }
+    .screen.active .fact-item:nth-child(6) { animation-delay: 0.46s; }
+
+    @keyframes factPop {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fact-icon {
+      font-size: 1.3rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* Image Frame */
+    .img-frame {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(216, 180, 254, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 26px rgba(168, 85, 247, 0.32);
+      background: rgba(15, 6, 30, 0.6);
+    }
+
+    .img-frame.wide {
+      max-width: 420px;
+    }
+
+    .img-frame img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: 16px;
+      color: #ffffff;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+      box-shadow: 0 10px 26px rgba(192, 38, 211, 0.4);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(236, 72, 153, 0.52);
+    }
+
+    .btn-ghost {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(196, 152, 255, 0.4);
+      color: #f3e8ff;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-pulse {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 60%, #f472b6 100%);
+      font-size: 1.12rem;
+      padding: 17px 38px;
+      border-radius: 18px;
+      animation: neonPulse 1.8s infinite;
+    }
+
+    @keyframes neonPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55), 0 12px 30px rgba(168, 85, 247, 0.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(236, 72, 153, 0), 0 16px 36px rgba(236, 72, 153, 0.55);
+        transform: scale(1.03);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0), 0 12px 30px rgba(168, 85, 247, 0.45);
+        transform: scale(1);
+      }
+    }
+
+    .btn-small {
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+    }
+
+    /* Calendar Grid */
+    .calendar-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+    }
+
+    .day-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 13px 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(196, 152, 255, 0.28);
+      background: rgba(20, 9, 42, 0.65);
+      color: #f3e8ff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(232, 121, 249, 0.65);
+      background: rgba(45, 19, 86, 0.82);
+    }
+
+    .day-card.selected {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.9), rgba(236, 72, 153, 0.88));
+      border-color: #f9a8d4;
+      box-shadow: 0 0 22px rgba(236, 72, 153, 0.5), 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .day-check {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .day-card.selected .day-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .day-num {
+      font-size: 1.22rem;
+      font-weight: 800;
+    }
+
+    .day-month {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .day-dow {
+      font-size: 0.72rem;
+      color: #d8b4fe;
+    }
+
+    .day-card.selected .day-dow {
+      color: #fff1f8;
+    }
+
+    .day-tag {
+      font-size: 0.68rem;
+      margin-top: 2px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Selected preview pills */
+    .selected-box {
+      width: 100%;
+      background: rgba(15, 7, 32, 0.58);
+      border: 1px dashed rgba(192, 132, 252, 0.36);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .selected-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.35));
+      border: 1px solid rgba(244, 114, 182, 0.55);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25);
+    }
+
+    .copy-feedback {
+      font-size: 0.85rem;
+      color: #86efac;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .finale-hint {
+      font-size: 0.8rem;
+      color: rgba(216, 180, 254, 0.72);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 26px 18px;
+        border-radius: 24px;
+      }
+      .btn {
+        width: 100%;
+      }
+      .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-blob glow-1"></div>
+  <div class="glow-blob glow-2"></div>
+  <div class="glow-blob glow-3"></div>
+  <div id="ambient-layer"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Hidden audio element -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="track.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Mini-Player -->
+  <div class="mini-player" id="mini-player">
+    <button class="mini-play-btn" id="mini-play-btn" aria-label="Воспроизвести или пауза">▶</button>
+    <div class="mini-track-info">
+      <div class="mini-track-title">Omae wa Mou (Already Dead)</div>
+      <div class="mini-track-sub" id="mini-status">Myun • На паузе</div>
+    </div>
+  </div>
+
+  <main class="wrapper">
+    <section class="card">
+
+      <!-- SCREEN 0: Audio Intro -->
+      <div id="screen-0" class="screen active">
+        <div class="badge-emoji">🎧💜✨</div>
+        <h1>Перед тем, как мы пойдём дальше...</h1>
+        <p class="subtitle">
+          Предлагаю тебе включить аудиосопровождение для максимального вайба 🎶❄️
+        </p>
+
+        <div class="audio-box" id="audio-box">
+          <div class="audio-top">
+            <button class="play-big-btn" id="main-play-btn" aria-label="Включить трек">▶</button>
+            <div class="track-meta">
+              <div class="track-name">Omae wa Mou (Already Dead)</div>
+              <div class="track-artist">Myun • Саундтрек для вайба ✨</div>
+            </div>
+            <div class="eq-bars" aria-hidden="true">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <span id="time-current">0:00</span>
+            <input type="range" id="progress-slider" class="progress-slider" min="0" max="100" value="0" />
+            <span id="time-total">0:00</span>
+          </div>
+
+          <div class="vol-row">
+            <span class="audio-status" id="audio-status">Нажми ▶ чтобы включить музыку</span>
+            <div class="vol-controls">
+              <span>🔊</span>
+              <input type="range" id="vol-slider" class="vol-slider" min="0" max="1" step="0.02" value="0.7" />
+            </div>
+          </div>
+        </div>
+
+        <p class="subtitle" style="font-size: 0.95rem; margin-top: 4px;">
+          Ты уже включила трек для вайба? 👀🎵
+        </p>
+        <button class="btn btn-pulse" id="btn-lets-go">Да, конечно, let's go! 🚀💜</button>
+      </div>
+
+      <!-- SCREEN 1: Anime Facts -->
+      <div id="screen-1" class="screen">
+        <div class="badge-emoji">📚🌸✨</div>
+        <h1>Перед тем, как мы пойдём дальше...</h1>
+        <p class="subtitle">Хочется рассказать пару научно доказанных фактов про анимешников 🤓💜</p>
+
+        <div class="facts-list">
+          <div class="fact-item">
+            <span class="fact-icon">😊</span>
+            <span>Каждый второй анимешник в России — <strong>суперсчастливый человек</strong> (остальные просто ещё не отошли от финала стекла).</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-icon">🧊</span>
+            <span>Каждый второй анимешник обожает <strong>«Ледяную стену»</strong> — это официально его любимая романтика.</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-icon">🎤</span>
+            <span>Каждый первый анимешник слушает <strong>Хацунэ Мику</strong> — и это вообще не обсуждается!</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-icon">🌙</span>
+            <span>Фраза «ну всё, последняя серия и спать» в 99,9% случаев заканчивается рассветом за окном.</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-icon">😭</span>
+            <span>Настоящий анимешник клянётся, что не будет плакать — и спустя 20 минут ищет салфетки.</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-icon">🎄</span>
+            <span>Смотреть легендарное аниме под Новый год в хорошей компании = <strong>+1000 к душевному вайбу</strong>.</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-facts-next">Ого, не знала, как круто! 🤯✨</button>
+      </div>
+
+      <!-- SCREEN 2: Main Question -->
+      <div id="screen-2" class="screen">
+        <div class="badge-emoji">🎻❄️💜</div>
+        <h1>Ты готова к просмотру «Твоей апрельской лжи» и разъёбу твоей менталки под Новый год?</h1>
+        <p class="subtitle">Скажи честно: да или нет? 👀✨</p>
+
+        <div class="img-frame">
+          <img src="image_29885c.jpg" alt="Картинка 1" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-ready-yes">Да 💜</button>
+          <button class="btn btn-ghost" id="btn-ready-no">Нет 🙅‍♀️</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 3A: If NO -->
+      <div id="screen-no" class="screen">
+        <div class="badge-emoji">🥺💔❄️</div>
+        <h2>Как так?! А как же «Твоя апрельская ложь»?</h2>
+        <p class="subtitle">
+          Это же нужно сделать именно в Новый год! Это будет <strong>супервайбово</strong>, очень вайбово, просто невероятно — плед, гирлянды, сакура, музыка и совместные эмоции 💜🎄✨
+        </p>
+
+        <div class="img-frame">
+          <img src="image_29853c.jpg" alt="Грустная картинка" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-no-agree">Ладно, уговорил, го! 💜</button>
+          <button class="btn btn-ghost" id="btn-no-back">Подумать ещё раз ↩️</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 3B: If YES -->
+      <div id="screen-yes" class="screen">
+        <div class="badge-emoji">🎉💜✨</div>
+        <h1>Ура! Это будет совместный разъёб менталки!</h1>
+        <p class="subtitle">
+          Всем спасибо, это будет очень круто, душевно и незабываемо 🎻🌸❄️
+        </p>
+
+        <div class="img-frame">
+          <img src="image_2981ba.jpg" alt="Радостная картинка" />
+        </div>
+
+        <button class="btn btn-primary" id="btn-yes-next">Дальше 👉✨</button>
+      </div>
+
+      <!-- SCREEN 4: Planning Intro -->
+      <div id="screen-plan" class="screen">
+        <div class="badge-emoji">📅🎄💜</div>
+        <h1>Ты хочешь продолжить планирование нашего совместного просмотра «Твоей апрельской лжи»?</h1>
+
+        <div class="img-frame wide">
+          <img src="image_2980fb.jpg" alt="Вайбовая картинка" />
+        </div>
+
+        <button class="btn btn-pulse" id="btn-plan-yes">Да, конечно! 💜✨</button>
+      </div>
+
+      <!-- SCREEN 5: Multi-Date Picker (Dec 28 – Jan 7) -->
+      <div id="screen-dates" class="screen">
+        <div class="badge-emoji">🗓️❄️💜</div>
+        <h2>Выбирай удобные дни для просмотра!</h2>
+        <p class="subtitle">Можно выбрать <strong>сразу несколько дат</strong> с 28 декабря по 7 января ✨</p>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="selected-box">
+          <div class="selected-label" id="selected-label">Пока ничего не выбрано — тыкай на любые дни выше 👆</div>
+          <div class="pills-wrap" id="selected-pills"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-confirm-dates" disabled>Подтвердить выбор 💜</button>
+          <button class="btn btn-ghost btn-small" id="btn-clear-dates">Сбросить ✕</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: Finale -->
+      <div id="screen-finale" class="screen">
+        <div class="badge-emoji">🎆💜🎄🎻</div>
+        <h1>Договорились! Готовим салфетки и новогодний вайб!</h1>
+        <p class="subtitle">Наши выбранные дни для «Твоей апрельской лжи»:</p>
+
+        <div class="pills-wrap" id="finale-pills"></div>
+
+        <div class="img-frame wide">
+          <img src="image_2980fb.jpg" alt="Вайбовая картинка" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-copy-dates">Скопировать ответ 📋💜</button>
+          <button class="btn btn-ghost" id="btn-more-fx">Ещё салют 🎆</button>
+        </div>
+
+        <div class="copy-feedback" id="copy-feedback"></div>
+        <button class="btn btn-ghost btn-small" id="btn-edit-dates">Изменить даты 🗓️</button>
+        <div class="finale-hint">Кликай по экрану в любом месте, чтобы запускать салюты ✨</div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Helpers =====
+      function bindClick(id, handler) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', handler);
+      }
+
+      function showScreen(id) {
+        document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+        const next = document.getElementById(id);
+        if (next) next.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      // ===== Background Falling Snowflakes & Sakura =====
+      const ambientLayer = document.getElementById('ambient-layer');
+      const ambientIcons = ['❄️', '🌸', '✨', '💜', '❄️', '🌸'];
+
+      function spawnAmbient() {
+        if (!ambientLayer) return;
+        const el = document.createElement('span');
+        el.className = 'particle-fall';
+        el.textContent = ambientIcons[Math.floor(Math.random() * ambientIcons.length)];
+        el.style.left = (Math.random() * 98) + 'vw';
+        el.style.fontSize = (12 + Math.random() * 14) + 'px';
+        el.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 420).toFixed(0) + 'deg');
+        const dur = 7 + Math.random() * 7;
+        el.style.animationDuration = dur + 's';
+        ambientLayer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 200);
+      }
+
+      for (let i = 0; i < 12; i++) {
+        setTimeout(spawnAmbient, i * 350);
+      }
+      setInterval(spawnAmbient, 700);
+
+      // ===== Audio Player (MP3 + Web Audio fallback) =====
+      const audio = document.getElementById('bg-audio');
+      const audioBox = document.getElementById('audio-box');
+      const mainPlayBtn = document.getElementById('main-play-btn');
+      const miniPlayer = document.getElementById('mini-player');
+      const miniPlayBtn = document.getElementById('mini-play-btn');
+      const miniStatus = document.getElementById('mini-status');
+      const audioStatus = document.getElementById('audio-status');
+      const progressSlider = document.getElementById('progress-slider');
+      const timeCurrent = document.getElementById('time-current');
+      const timeTotal = document.getElementById('time-total');
+      const volSlider = document.getElementById('vol-slider');
+
+      let isPlaying = false;
+      let usingSynth = false;
+      let synthCtx = null;
+      let synthTimer = null;
+      let synthNoteIdx = 0;
+      const synthNotes = [523.25, 659.25, 783.99, 987.77, 880.0, 659.25, 587.33, 783.99];
+
+      if (audio) {
+        audio.volume = Number(volSlider ? volSlider.value : 0.7);
+      }
+
+      function updateAudioUI(playing) {
+        isPlaying = playing;
+        if (audioBox) audioBox.classList.toggle('playing', playing);
+        if (mainPlayBtn) mainPlayBtn.textContent = playing ? '⏸' : '▶';
+        if (miniPlayBtn) miniPlayBtn.textContent = playing ? '⏸' : '▶';
+        if (miniStatus) {
+          miniStatus.textContent = playing
+            ? (usingSynth ? 'Вайб-мелодия • Играет 🎶' : 'Myun • Играет 🎶')
+            : 'Myun • На паузе';
+        }
+        if (audioStatus) {
+          audioStatus.textContent = playing
+            ? (usingSynth ? 'Играет резервная мелодия ✨' : 'Трек играет — лови вайб ✨')
+            : 'На паузе — нажми ▶ чтобы продолжить';
+        }
+      }
+
+      function startSynthFallback() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!synthCtx) synthCtx = new AudioCtx();
+          if (synthCtx.state === 'suspended') synthCtx.resume();
+          usingSynth = true;
+          stopSynthFallback(false);
+
+          const playTone = () => {
+            if (!synthCtx) return;
+            const osc = synthCtx.createOscillator();
+            const gain = synthCtx.createGain();
+            const vol = (volSlider ? Number(volSlider.value) : 0.7) * 0.12;
+            osc.type = 'sine';
+            osc.frequency.value = synthNotes[synthNoteIdx % synthNotes.length];
+            synthNoteIdx++;
+            const now = synthCtx.currentTime;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.002), now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
+            osc.connect(gain);
+            gain.connect(synthCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.75);
+          };
+
+          playTone();
+          synthTimer = setInterval(playTone, 650);
+          updateAudioUI(true);
+        } catch (err) {
+          updateAudioUI(false);
+        }
+      }
+
+      function stopSynthFallback(updateUI = true) {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        if (updateUI) updateAudioUI(false);
+      }
+
+      function toggleAudio() {
+        if (isPlaying) {
+          if (usingSynth) {
+            stopSynthFallback(true);
+          } else if (audio) {
+            audio.pause();
+            updateAudioUI(false);
+          }
+          return;
+        }
+
+        if (audio && !usingSynth) {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                updateAudioUI(true);
+              })
+              .catch(() => {
+                startSynthFallback();
+              });
+          } else {
+            updateAudioUI(true);
+          }
+        } else {
+          startSynthFallback();
+        }
+      }
+
+      bindClick('main-play-btn', toggleAudio);
+      bindClick('mini-play-btn', toggleAudio);
+
+      if (audio) {
+        audio.addEventListener('loadedmetadata', () => {
+          if (timeTotal) timeTotal.textContent = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+          if (timeCurrent) timeCurrent.textContent = formatTime(audio.currentTime);
+          if (timeTotal) timeTotal.textContent = formatTime(audio.duration);
+          if (progressSlider) {
+            progressSlider.value = String((audio.currentTime / audio.duration) * 100);
+          }
+        });
+
+        audio.addEventListener('error', () => {
+          if (isPlaying) startSynthFallback();
+        });
+      }
+
+      if (progressSlider && audio) {
+        progressSlider.addEventListener('input', () => {
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(progressSlider.value) / 100) * audio.duration;
+          }
+        });
+      }
+
+      if (volSlider) {
+        volSlider.addEventListener('input', () => {
+          if (audio) audio.volume = Number(volSlider.value);
+        });
+      }
+
+      // ===== Fireworks & Sparkles Canvas =====
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let cw = window.innerWidth;
+      let ch = window.innerHeight;
+      let fxParticles = [];
+      let fxRunning = false;
+      let autoFireworkTimer = null;
+      let isFinaleActive = false;
+
+      const fxColors = ['#a855f7', '#ec4899', '#f472b6', '#c084fc', '#fcd34d', '#67e8f9', '#ffffff'];
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function createBurst(x, y, count = 48) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.6 + Math.random() * 5.8;
+          fxParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.013 + Math.random() * 0.018,
+            size: 2 + Math.random() * 3,
+            color: fxColors[Math.floor(Math.random() * fxColors.length)]
+          });
+        }
+        if (!fxRunning) {
+          fxRunning = true;
+          requestAnimationFrame(animateFx);
+        }
+      }
+
+      function animateFx() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, cw, ch);
+
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.vx *= 0.965;
+          p.vy *= 0.965;
+          p.vy += 0.075;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            fxParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = p.color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (fxParticles.length > 0) {
+          requestAnimationFrame(animateFx);
+        } else {
+          fxRunning = false;
+        }
+      }
+
+      function launchSalvo(bursts = 4) {
+        for (let i = 0; i < bursts; i++) {
+          setTimeout(() => {
+            const x = cw * (0.18 + Math.random() * 0.64);
+            const y = ch * (0.14 + Math.random() * 0.42);
+            createBurst(x, y, 54);
+          }, i * 220);
+        }
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!isFinaleActive) return;
+        if (e.target && e.target.closest('button, input')) return;
+        createBurst(e.clientX, e.clientY, 52);
+      });
+
+      // ===== Navigation =====
+      bindClick('btn-lets-go', () => {
+        if (miniPlayer) miniPlayer.classList.add('visible');
+        showScreen('screen-1');
+      });
+
+      bindClick('btn-facts-next', () => {
+        showScreen('screen-2');
+      });
+
+      bindClick('btn-ready-yes', () => {
+        showScreen('screen-yes');
+        launchSalvo(3);
+      });
+
+      bindClick('btn-ready-no', () => {
+        showScreen('screen-no');
+      });
+
+      bindClick('btn-no-agree', () => {
+        showScreen('screen-yes');
+        launchSalvo(3);
+      });
+
+      bindClick('btn-no-back', () => {
+        showScreen('screen-2');
+      });
+
+      bindClick('btn-yes-next', () => {
+        showScreen('screen-plan');
+      });
+
+      bindClick('btn-plan-yes', () => {
+        showScreen('screen-dates');
+      });
+
+      // ===== Multi-Date Calendar (Dec 28, 2026 – Jan 7, 2027) =====
+      const daysData = [
+        { id: '2026-12-28', num: '28', month: 'декабря', dow: 'Пн', tag: '' },
+        { id: '2026-12-29', num: '29', month: 'декабря', dow: 'Вт', tag: '' },
+        { id: '2026-12-30', num: '30', month: 'декабря', dow: 'Ср', tag: '' },
+        { id: '2026-12-31', num: '31', month: 'декабря', dow: 'Чт', tag: '🎄 Новый год' },
+        { id: '2027-01-01', num: '1',  month: 'января',  dow: 'Пт', tag: '✨ 1 января' },
+        { id: '2027-01-02', num: '2',  month: 'января',  dow: 'Сб', tag: '' },
+        { id: '2027-01-03', num: '3',  month: 'января',  dow: 'Вс', tag: '' },
+        { id: '2027-01-04', num: '4',  month: 'января',  dow: 'Пн', tag: '' },
+        { id: '2027-01-05', num: '5',  month: 'января',  dow: 'Вт', tag: '' },
+        { id: '2027-01-06', num: '6',  month: 'января',  dow: 'Ср', tag: '' },
+        { id: '2027-01-07', num: '7',  month: 'января',  dow: 'Чт', tag: '⭐ Рождество' }
+      ];
+
+      const selectedIds = new Set();
+      const calendarGrid = document.getElementById('calendar-grid');
+      const selectedLabel = document.getElementById('selected-label');
+      const selectedPills = document.getElementById('selected-pills');
+      const btnConfirmDates = document.getElementById('btn-confirm-dates');
+      const finalePills = document.getElementById('finale-pills');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      function getSelectedDaysSorted() {
+        return daysData.filter((d) => selectedIds.has(d.id));
+      }
+
+      function renderSelectedPreview() {
+        const chosen = getSelectedDaysSorted();
+        if (selectedPills) {
+          selectedPills.innerHTML = '';
+          chosen.forEach((d) => {
+            const pill = document.createElement('span');
+            pill.className = 'date-pill';
+            pill.textContent = d.num + ' ' + d.month + ' (' + d.dow + ')';
+            selectedPills.appendChild(pill);
+          });
+        }
+        if (selectedLabel) {
+          selectedLabel.textContent = chosen.length > 0
+            ? 'Выбрано дней: ' + chosen.length + ' 💜'
+            : 'Пока ничего не выбрано — тыкай на любые дни выше 👆';
+        }
+        if (btnConfirmDates) {
+          btnConfirmDates.disabled = chosen.length === 0;
+        }
+      }
+
+      if (calendarGrid) {
+        daysData.forEach((day) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-card';
+          btn.dataset.id = day.id;
+          btn.innerHTML =
+            '<span class="day-check">✓</span>' +
+            '<span class="day-num">' + day.num + '</span>' +
+            '<span class="day-month">' + day.month + '</span>' +
+            '<span class="day-dow">' + day.dow + '</span>' +
+            (day.tag ? '<span class="day-tag">' + day.tag + '</span>' : '');
+
+          btn.addEventListener('click', () => {
+            if (selectedIds.has(day.id)) {
+              selectedIds.delete(day.id);
+              btn.classList.remove('selected');
+            } else {
+              selectedIds.add(day.id);
+              btn.classList.add('selected');
+            }
+            renderSelectedPreview();
+          });
+
+          calendarGrid.appendChild(btn);
+        });
+      }
+
+      bindClick('btn-clear-dates', () => {
+        selectedIds.clear();
+        document.querySelectorAll('.day-card.selected').forEach((c) => c.classList.remove('selected'));
+        renderSelectedPreview();
+      });
+
+      bindClick('btn-confirm-dates', () => {
+        const chosen = getSelectedDaysSorted();
+        if (chosen.length === 0) return;
+
+        if (finalePills) {
+          finalePills.innerHTML = '';
+          chosen.forEach((d) => {
+            const pill = document.createElement('span');
+            pill.className = 'date-pill';
+            pill.textContent = '📅 ' + d.num + ' ' + d.month + ' (' + d.dow + ')';
+            finalePills.appendChild(pill);
+          });
+        }
+
+        if (copyFeedback) copyFeedback.textContent = '';
+        showScreen('screen-finale');
+        isFinaleActive = true;
+        launchSalvo(5);
+
+        if (!autoFireworkTimer) {
+          autoFireworkTimer = setInterval(() => {
+            if (!isFinaleActive) return;
+            const x = cw * (0.15 + Math.random() * 0.7);
+            const y = ch * (0.14 + Math.random() * 0.4);
+            createBurst(x, y, 48);
+          }, 1600);
+        }
+      });
+
+      bindClick('btn-edit-dates', () => {
+        isFinaleActive = false;
+        showScreen('screen-dates');
+      });
+
+      bindClick('btn-more-fx', () => {
+        launchSalvo(5);
+      });
+
+      bindClick('btn-copy-dates', () => {
+        const chosen = getSelectedDaysSorted();
+        const datesList = chosen.map((d) => d.num + ' ' + d.month + ' (' + d.dow + ')').join(', ');
+        const text = 'Я готова к просмотру «Твоей апрельской лжи» и разъёбу менталки под Новый год! 💜❄️ Выбираю дни: ' + datesList + ' 🎻✨';
+
+        const showCopied = () => {
+          if (copyFeedback) copyFeedback.textContent = 'Скопировано! Теперь просто вставь и отправь 💜';
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+            fallbackCopy(text, showCopied);
+          });
+        } else {
+          fallbackCopy(text, showCopied);
+        }
+      });
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (err) {
+          if (copyFeedback) copyFeedback.textContent = 'Не удалось скопировать автоматически — сделай скрин! 💜';
+        }
+        document.body.removeChild(ta);
+      }
+    });
+  </script>
+</body>
+</html>
